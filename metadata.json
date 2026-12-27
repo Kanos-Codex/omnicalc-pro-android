@@ -1,0 +1,6 @@
+{
+  "name": "OmniCalc Pro",
+  "description": "Scientific calculator, advanced unit converter, voice commands, cloud sync, analytics dashboard, and multilingual support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

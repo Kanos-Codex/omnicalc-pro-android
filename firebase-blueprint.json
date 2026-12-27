@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores per-user statistics, preferences, streak, and subscription tier for OmniCalc Pro.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The authenticated user UID matching request.auth.uid."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the user (1-100 characters)."
+        },
+        "totalCalculations": {
+          "type": "integer",
+          "description": "Total number of calculations performed by the user."
+        },
+        "scientificCount": {
+          "type": "integer",
+          "description": "Number of scientific notation and advanced math calculations performed."
+        },
+        "conversionCount": {
+          "type": "integer",
+          "description": "Number of unit conversions performed."
+        },
+        "voiceCommandCount": {
+          "type": "integer",
+          "description": "Number of hands-free voice calculations performed."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Current consecutive daily usage streak."
+        },
+        "isProSubscriber": {
+          "type": "boolean",
+          "description": "Whether the user has an active OmniCalc Pro+ subscription."
+        },
+        "subscriptionTier": {
+          "type": "string",
+          "enum": ["free", "pro_monthly", "pro_annual", "lifetime"],
+          "description": "Active subscription tier identifier."
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "es", "fr", "de", "hi", "ja"],
+          "description": "Selected UI language code."
+        },
+        "darkMode": {
+          "type": "boolean",
+          "description": "Whether dark mode is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created (clients must write FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated (clients must write FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "totalCalculations",
+        "scientificCount",
+        "conversionCount",
+        "voiceCommandCount",
+        "streakDays",
+        "isProSubscriber",
+        "subscriptionTier",
+        "languageCode",
+        "darkMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CalculationRecord": {
+      "title": "CalculationRecord",
+      "description": "Stores an individual calculation or unit conversion entry in the user's cloud-synced history log.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The authenticated owner UID matching request.auth.uid."
+        },
+        "expression": {
+          "type": "string",
+          "description": "The mathematical expression or unit conversion input (1-500 characters)."
+        },
+        "result": {
+          "type": "string",
+          "description": "The formatted calculation result (1-200 characters)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["standard", "scientific", "conversion", "voice"],
+          "description": "Category of the calculation."
+        },
+        "isFavorite": {
+          "type": "boolean",
+          "description": "Whether the user pinned/favorited this calculation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the calculation was recorded (clients must write FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the calculation was last updated (clients must write FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "expression",
+        "result",
+        "category",
+        "isFavorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile document storing synced analytics, preferences, and subscription state."
+    },
+    "/users/{userId}/calculations/{calcId}": {
+      "schema": {
+        "$ref": "#/entities/CalculationRecord"
+      },
+      "description": "Per-user subcollection of saved calculation and unit conversion history items."
+    }
+  }
+}

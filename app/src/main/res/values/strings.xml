@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">OmniCalc Pro</string>
+    <string name="calc_tab">Calculator</string>
+    <string name="converter_tab">Converter</string>
+    <string name="history_tab">History</string>
+    <string name="dashboard_tab">Dashboard</string>
+    <string name="pro_tab">Pro+ &amp; Sync</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="continue_offline">Continue Without Account (Offline Mode)</string>
+    <string name="share_stats">Share My Stats</string>
+</resources>
